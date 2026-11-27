@@ -21,6 +21,7 @@ let botTime = 0;
 let botMin = 0;
 let botMax = 0;
 let p2 = "Computer";
+let gameStart = false;
 
 function getRandomInt(min, max) {
   min = Math.ceil(min);
@@ -30,16 +31,26 @@ function getRandomInt(min, max) {
 
 document.addEventListener("keydown", function(event) {
     console.log("Key pressed:", event.key);
-    if (p1ready && p2ready) {
-        if (event.key === " ") {
-            p1Shoot();
-        } else if (event.key === "Enter") {
-            p2Shoot();
+    if (gameStart) {
+        if (p1ready && p2ready) {
+            if (event.key === " ") {
+                p1Shoot();
+            } else if (event.key === "Enter") {
+                p2Shoot();
+            }
+        } else {
+            if (event.key === " ") {
+                p1duel();
+            } else if (event.key === "Enter") {
+                p2duel();
+            }
         }
     }
+    
 });
 
 startGame = () => {
+    gameStart = true;
     p1_hearts = 3;
     p2_hearts = 3;
     heartsDisplay = '';
@@ -191,6 +202,14 @@ restartbutton.addEventListener('click', () => {
 });
 
 p1duelbutton.addEventListener('click', () => {
+    p1duel();
+});
+
+p2duelbutton.addEventListener('click', () => {
+    p2duel();
+});
+
+function p1duel () {
     if (p1ready == false) {
         p1ready = true;
         document.getElementById('p1-duel-btn').removeAttribute("class", "btn-primary");
@@ -202,10 +221,10 @@ p1duelbutton.addEventListener('click', () => {
         document.getElementById('p1-duel-btn').setAttribute("class", "btn-primary");
         document.getElementById('p1-duel-btn').removeAttribute("class", "btn-secondary");
         p1duelbutton.textContent = "DUEL";
-    } 
-});
+    }
+}
 
-p2duelbutton.addEventListener('click', () => {
+function p2duel () {
     if (p2ready == false) {
         p2ready = true;
         document.getElementById('p2-duel-btn').removeAttribute("class", "btn-primary");
@@ -218,7 +237,7 @@ p2duelbutton.addEventListener('click', () => {
         document.getElementById('p2-duel-btn').removeAttribute("class", "btn-secondary");
         p2duelbutton.textContent = "DUEL";
     }
-});
+}
 
 duelStart = () => {
     if (p1ready && p2ready) {
