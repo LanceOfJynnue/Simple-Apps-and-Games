@@ -65,7 +65,7 @@ gameplay = (playerChoice) => {
 
             if (playerChoice === computerChoice) {
                 textDisplay.textContent = "It's a tie!";
-                document.getElementById('continue').removeAttribute("class", "collapse");
+                document.getElementById('continue-btn').removeAttribute("class", "collapse");
             } else if (
                 (playerChoice === "rock" && computerChoice === "scissors")||
                 (playerChoice === "scissors" && computerChoice === "paper")||
@@ -74,7 +74,7 @@ gameplay = (playerChoice) => {
                 textDisplay.textContent = "You won!";
                 wins += 1;
                 document.getElementById('wins').innerHTML = wins;
-                document.getElementById('continue').removeAttribute("class", "collapse");
+                document.getElementById('continue-btn').removeAttribute("class", "collapse");
             } else if (
                 (computerChoice === "rock" && playerChoice === "scissors")||
                 (computerChoice === "scissors" && playerChoice === "paper")||
@@ -94,7 +94,7 @@ gameplay = (playerChoice) => {
                     document.getElementById('restart-btn').removeAttribute("class", "collapse");
                 } else {
                     textDisplay.textContent = "You just lost a heart!";
-                    document.getElementById('continue').removeAttribute("class", "collapse");
+                    document.getElementById('continue-btn').removeAttribute("class", "collapse");
                 }
             }
             stopCountDown();
@@ -125,7 +125,7 @@ restartbutton.addEventListener('click', () => {
     }
     document.getElementById('highscore').innerHTML = highscore;
     document.getElementById('hand-choices').removeAttribute("class", "collapse");
-    document.getElementById('continue').setAttribute("class", "collapse");
+    document.getElementById('continue-btn').setAttribute("class", "collapse");
     document.getElementById('player_rock').setAttribute("class", "collapse");
     document.getElementById('player_paper').setAttribute("class", "collapse");
     document.getElementById('player_scissors').setAttribute("class", "collapse");
@@ -151,7 +151,7 @@ scissorsbutton.addEventListener('click', () => {
 
 continuebutton.addEventListener('click', () => {
     document.getElementById('hand-choices').removeAttribute("class", "collapse");
-    document.getElementById('continue').setAttribute("class", "collapse");
+    document.getElementById('continue-btn').setAttribute("class", "collapse");
     document.getElementById('player_rock').setAttribute("class", "collapse");
     document.getElementById('player_paper').setAttribute("class", "collapse");
     document.getElementById('player_scissors').setAttribute("class", "collapse");
