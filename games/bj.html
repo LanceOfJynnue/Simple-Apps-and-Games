@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Jack</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&display=swap&family=Poppins:wght@500;600&family=Share+Tech&display=swap&family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+<script>
+    window.addEventListener("load", () => {
+        const loader = document.querySelector(".loader");
+        
+        loader.classList.add("loader-hidden");
+        document.getElementById('page').removeAttribute("class", "collapse");
+        
+        loader.addEventListener("transitionend", () => {
+            document.body.removeChild("loader");
+        })
+    })
+</script>
+<body>
+    <div id="header-placeholder"></div>
+    <div id="page" class="collapse">
+        <div class="container my-3 text-center">
+            <h1 class="h-font">Black Jack</h1>
+            <p></p>
+            <p>Instruction: </p>
+            <div class="d-flex mx-auto text-center row">
+                <button class="col-md m-2" id="baby-btn">vs. Baby Bot</button>
+                <button class="col-md m-2" id="ave-btn">vs. Average Bot</button>
+                <button class="col-md m-2" id="pro-btn">vs. Pro Bot</button>
+                <button class="col-md m-2" id="flash-btn">vs. Flash Bot</button>
+                <button class="col-md m-2" id="pvp-btn">vs. Player</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game" class="collapse">
+        <div class="container my-3 text-center">
+            <p id="text-display">Each player must toggle the "DUEL" button to start the round.</p>
+            <p>Note: Player 1 can press "SPACE" to toggle button; Player 2 can press "ENTER" to toggle button.</p>
+            <h1 class="h-font" id="draw-text"></h1>
+            <div id="game-over" class="collapse d-flex mx-auto text-center row">
+                <button id="menu-btn" class="col-md m-2">Back to Menu</button>
+                <button id="restart-btn" class="col-md m-2">Play Again</button>
+            </div>
+        </div>
+        <div class="container my-3 d-flex">
+            <div class="rounded-box mx-2" style="top:0">
+                <h5 class="h-font">PLAYER 1</h5>
+                <h1 class="h-font"><a id="p1_hearts" class="text-danger text-decoration-none"></a></h1>
+                <button id="p1-duel-btn" class="btn btn-primary collapse">DUEL</button>
+                <button id="p1-trigger" class="btn collapse" style="background-color: rgb(160, 24, 24);">TRIGGER</button>
+            </div>
+            <div class="rounded-box mx-2" style="top:0">
+                <h5 class="h-font" id="p2">COMPUTER</h5>
+                <h1 class="h-font"><a id="p2_hearts" class="text-danger text-decoration-none"></a></h1>
+                <button id="p2-duel-btn" class="btn btn-primary collapse">DUEL</button>
+                <button id="p2-trigger" class="btn collapse" style="background-color: rgb(160, 24, 24);">TRIGGER</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="loader"></div>
+    <script src="../scripts/bj.js"></script>
+</body>
+</html>
