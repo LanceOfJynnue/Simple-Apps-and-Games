@@ -30,7 +30,13 @@
             <h1 class="h-font">Wild West Duel</h1>
             <p>Howdy, pardner! Ready your pistol, and duel to see who is the fastest gunslinger in the west!</p>
             <p>Instruction: Wait for the "DRAW!" text to appear before clicking the Trigger button. Each duelist is given 3 hearts, and the last gunslinger standing wins!</p>
-            <div class="d-flex mx-auto text-center row"><button class="col-md m-2" id="baby-btn">vs. Baby Bot</button><button class="col-md m-2" id="ave-btn">vs. Average Bot</button><button class="col-md m-2" id="pro-btn">vs. Pro Bot</button><button class="col-md m-2" id="flash-btn">vs. Flash Bot</button><button class="col-md m-2" id="pvp-btn">vs. Player</button></div>
+            <div class="d-flex mx-auto text-center row">
+                <button class="col-md m-2" id="baby-btn">vs. Baby Bot</button>
+                <button class="col-md m-2" id="ave-btn">vs. Average Bot</button>
+                <button class="col-md m-2" id="pro-btn">vs. Pro Bot</button>
+                <button class="col-md m-2" id="flash-btn">vs. Flash Bot</button>
+                <button class="col-md m-2" id="pvp-btn">vs. Player</button>
+            </div>
         </div>
     </div>
     <div id="game" class="collapse">
@@ -38,7 +44,10 @@
             <p id="text-display">Each player must toggle the "DUEL" button to start the round.</p>
             <p>Note: Player 1 can press "SPACE" to toggle button; Player 2 can press "ENTER" to toggle button.</p>
             <h1 class="h-font" id="draw-text"></h1>
-            <button id="restart-btn" class="collapse">Play Again</button>
+            <div id="game-over" class="collapse d-flex mx-auto text-center row">
+                <button id="menu-btn" class="col-md m-2">Back to Menu</button>
+                <button id="restart-btn" class="col-md m-2">Play Again</button>
+            </div>
         </div>
         <div class="container my-3 d-flex">
             <div class="rounded-box mx-2" style="top:0">

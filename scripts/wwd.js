@@ -6,6 +6,7 @@ const probutton = document.getElementById('pro-btn');
 const flashbutton = document.getElementById('flash-btn');
 const pvpbutton = document.getElementById('pvp-btn');
 const restartbutton = document.getElementById('restart-btn');
+const menubutton = document.getElementById('menu-btn');
 const p1duelbutton = document.getElementById('p1-duel-btn');
 const p2duelbutton = document.getElementById('p2-duel-btn');
 const p1trigger = document.getElementById('p1-trigger');
@@ -50,6 +51,7 @@ document.addEventListener("keydown", function(event) {
 });
 
 startGame = () => {
+    document.getElementById('game-over').setAttribute("class", "collapse");
     gameStart = true;
     p1_hearts = 3;
     p2_hearts = 3;
@@ -73,6 +75,7 @@ startGame = () => {
     document.getElementById('p1-duel-btn').removeAttribute("class", "collapse");
     
     if (mult == false) {
+        document.getElementById('p2-trigger').setAttribute("class", "collapse");
         document.getElementById('p2').innerHTML = "COMPUTER";
         p2ready = true;
     } else if (mult == true) { 
@@ -100,11 +103,13 @@ checkWin = () => {
     document.getElementById('p2_hearts').innerHTML = heartsDisplay;
 
     if (p1_hearts == 0) {
+        gameStart = false;
         textDisplay.textContent = p2+" wins!!!";
-        document.getElementById('restart-btn').removeAttribute("class", "collapse");
+        document.getElementById('game-over').removeAttribute("class", "collapse");
     } else if (p2_hearts == 0) {
+        gameStart = false;
         textDisplay.textContent = "Player 1 wins!!!";
-        document.getElementById('restart-btn').removeAttribute("class", "collapse");
+        document.getElementById('game-over').removeAttribute("class", "collapse");
     } else { nextRound(); }
 }
 
@@ -135,6 +140,7 @@ startCountDown = () => {
     countDown = setInterval(() => {
         time--;
         if (time == 0){
+            drawDisplay.style.color = "red";
             drawDisplay.textContent = "DRAW!!";
         } else if (mult == false && botTime == time) {
             p2Shoot();
@@ -196,8 +202,13 @@ pvpbutton.addEventListener('click', () => {
 });
 
 restartbutton.addEventListener('click', () => {
-    document.getElementById('restart-btn').setAttribute("class", "collapse");
     textDisplay.textContent = "Each player must toggle the \"DUEL\" button to start the round.";
+    startGame();
+});
+
+menubutton.addEventListener('click', () => {
+    document.getElementById('page').removeAttribute("class", "collapse");
+    document.getElementById('game').setAttribute("class", "collapse");
     startGame();
 });
 
@@ -245,6 +256,7 @@ duelStart = () => {
         document.getElementById('p2-duel-btn').setAttribute("class", "collapse");
         document.getElementById('p1-trigger').removeAttribute("class", "collapse");
         textDisplay.textContent = "";
+        drawDisplay.style.color = "black";
         drawDisplay.textContent = "Ready...";
         time = getRandomInt(1000, 2000);
         if (mult == false) {
