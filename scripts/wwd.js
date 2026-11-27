@@ -152,7 +152,7 @@ avebutton.addEventListener('click', () => {
     document.getElementById('game').removeAttribute("class", "collapse");
     document.getElementById('page').setAttribute("class", "collapse");
     botMin = -250;
-    botMax = -150;
+    botMax = -100;
     mult = false;
     p2 = "Computer";
     startGame();
@@ -161,7 +161,7 @@ probutton.addEventListener('click', () => {
     document.getElementById('game').removeAttribute("class", "collapse");
     document.getElementById('page').setAttribute("class", "collapse");
     botMin = -200;
-    botMax = -100;
+    botMax = -50;
     mult = false;
     p2 = "Computer";
     startGame();
@@ -169,7 +169,7 @@ probutton.addEventListener('click', () => {
 flashbutton.addEventListener('click', () => {
     document.getElementById('game').removeAttribute("class", "collapse");
     document.getElementById('page').setAttribute("class", "collapse");
-    botMin = -150;
+    botMin = -100;
     botMax = 0;
     mult = false;
     p2 = "Computer";
@@ -188,19 +188,6 @@ restartbutton.addEventListener('click', () => {
     document.getElementById('restart-btn').setAttribute("class", "collapse");
     textDisplay.textContent = "Each player must toggle the \"DUEL\" button to start the round.";
     startGame();
-});
-
-continuebutton.addEventListener('click', () => {
-    document.getElementById('hand-choices').removeAttribute("class", "collapse");
-    document.getElementById('continue').setAttribute("class", "collapse");
-    document.getElementById('player_rock').setAttribute("class", "collapse");
-    document.getElementById('player_paper').setAttribute("class", "collapse");
-    document.getElementById('player_scissors').setAttribute("class", "collapse");
-    document.getElementById('com_rock').setAttribute("class", "collapse");
-    document.getElementById('com_paper').setAttribute("class", "collapse");
-    document.getElementById('com_scissors').setAttribute("class", "collapse");
-
-    textDisplay.textContent = "Each player must toggle the \"DUEL\" button to start the round.";
 });
 
 p1duelbutton.addEventListener('click', () => {
