@@ -1,3 +1,11 @@
+document.addEventListener("DOMContentLoaded", function() {
+  fetch('../misc/header.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('header-placeholder').innerHTML = data;
+    });
+});
+
 const textDisplay = document.getElementById('text-display');
 const drawDisplay = document.getElementById('draw-text');
 const babybutton = document.getElementById('baby-btn');
@@ -148,14 +156,6 @@ startCountDown = () => {
     }, 1);
 }
 
-document.addEventListener("DOMContentLoaded", function() {
-  fetch('../misc/header.html')
-    .then(response => response.text())
-    .then(data => {
-      document.getElementById('header-placeholder').innerHTML = data;
-    });
-});
-
 babybutton.addEventListener('click', () => {
     document.getElementById('game').removeAttribute("class", "collapse");
     document.getElementById('page').setAttribute("class", "collapse");
@@ -209,7 +209,6 @@ restartbutton.addEventListener('click', () => {
 menubutton.addEventListener('click', () => {
     document.getElementById('page').removeAttribute("class", "collapse");
     document.getElementById('game').setAttribute("class", "collapse");
-    startGame();
 });
 
 p1duelbutton.addEventListener('click', () => {

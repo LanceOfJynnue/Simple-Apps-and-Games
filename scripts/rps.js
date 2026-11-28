@@ -1,3 +1,11 @@
+document.addEventListener("DOMContentLoaded", function() {
+  fetch('../misc/header.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('header-placeholder').innerHTML = data;
+    });
+});
+
 const textDisplay = document.getElementById('text-display');
 const playbutton = document.getElementById('play-btn');
 const rockbutton = document.getElementById('rock-btn');
@@ -103,14 +111,6 @@ gameplay = (playerChoice) => {
     
     
 }
-
-document.addEventListener("DOMContentLoaded", function() {
-  fetch('../misc/header.html')
-    .then(response => response.text())
-    .then(data => {
-      document.getElementById('header-placeholder').innerHTML = data;
-    });
-});
 
 playbutton.addEventListener('click', () => {
     document.getElementById('game').removeAttribute("class", "collapse");

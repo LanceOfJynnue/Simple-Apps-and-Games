@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wild West Duel</title>
-    <link href="https://jsdelivr.net" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&display=swap&family=Poppins:wght@500;600&family=Share+Tech&display=swap&family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
@@ -17,10 +16,6 @@
         
         loader.classList.add("loader-hidden");
         document.getElementById('page').removeAttribute("class", "collapse");
-        
-        loader.addEventListener("transitionend", () => {
-            document.body.removeChild("loader");
-        })
     })
 </script>
 <body>
@@ -31,11 +26,11 @@
             <p>Howdy, pardner! Ready your pistol, and duel to see who is the fastest gunslinger in the west!</p>
             <p>Instruction: Wait for the "DRAW!" text to appear before clicking the Trigger button. Each duelist is given 3 hearts, and the last gunslinger standing wins!</p>
             <div class="d-flex mx-auto text-center row">
-                <button class="col-md m-2" id="baby-btn">vs. Baby Bot</button>
-                <button class="col-md m-2" id="ave-btn">vs. Average Bot</button>
-                <button class="col-md m-2" id="pro-btn">vs. Pro Bot</button>
-                <button class="col-md m-2" id="flash-btn">vs. Flash Bot</button>
-                <button class="col-md m-2" id="pvp-btn">vs. Player</button>
+                <button class="col-md m-2 btn btn-primary" id="baby-btn">vs. Baby Bot</button>
+                <button class="col-md m-2 btn btn-primary" id="ave-btn">vs. Average Bot</button>
+                <button class="col-md m-2 btn btn-primary" id="pro-btn">vs. Pro Bot</button>
+                <button class="col-md m-2 btn btn-primary" id="flash-btn">vs. Flash Bot</button>
+                <button class="col-md m-2 btn btn-primary" id="pvp-btn">vs. Player</button>
             </div>
         </div>
     </div>
@@ -45,8 +40,8 @@
             <p>Note: Player 1 can press "SPACE" to toggle button; Player 2 can press "ENTER" to toggle button.</p>
             <h1 class="h-font" id="draw-text"></h1>
             <div id="game-over" class="collapse d-flex mx-auto text-center row">
-                <button id="menu-btn" class="col-md m-2">Back to Menu</button>
-                <button id="restart-btn" class="col-md m-2">Play Again</button>
+                <button id="menu-btn" class="col-md m-2 btn btn-primary">Back to Menu</button>
+                <button id="restart-btn" class="col-md m-2 btn btn-primary">Play Again</button>
             </div>
         </div>
         <div class="container my-3 d-flex">
