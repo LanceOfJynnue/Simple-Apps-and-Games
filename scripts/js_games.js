@@ -5,5 +5,6 @@ document.addEventListener("DOMContentLoaded", function() {
     .then(response => response.text())
     .then(data => {
       document.getElementById('header-placeholder').innerHTML = data;
+      document.getElementById('home').setAttribute("class", "collapse");
     });
 });
