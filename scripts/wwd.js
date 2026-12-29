@@ -6,6 +6,11 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 });
 
+const gunShot = new Audio('../sounds/gunshot.mp3');
+const ready = new Audio('../sounds/ready.mp3');
+const notready = new Audio('../sounds/notready.wav');
+const gamestartSFX = new Audio('../sounds/gamestart.wav');
+const drawSFX = new Audio('../sounds/draw.wav');
 const textDisplay = document.getElementById('text-display');
 const drawDisplay = document.getElementById('draw-text');
 const babybutton = document.getElementById('baby-btn');
@@ -44,8 +49,12 @@ document.addEventListener("keydown", function(event) {
         if (p1ready && p2ready) {
             if (event.key === " ") {
                 p1Shoot();
+                gunShot.currentTime = 0;
+                gunShot.play();
             } else if (event.key === "Enter") {
                 p2Shoot();
+                gunShot.currentTime = 0;
+                gunShot.play();
             }
         } else {
             if (event.key === " ") {
@@ -150,8 +159,12 @@ startCountDown = () => {
         if (time == 0){
             drawDisplay.style.color = "red";
             drawDisplay.textContent = "DRAW!!";
+            drawSFX.currentTime = 0;
+            drawSFX.play();
         } else if (mult == false && botTime == time) {
             p2Shoot();
+            gunShot.currentTime = 0;
+            gunShot.play();
         }
     }, 1);
 }
@@ -159,7 +172,7 @@ startCountDown = () => {
 babybutton.addEventListener('click', () => {
     document.getElementById('game').removeAttribute("class", "collapse");
     document.getElementById('page').setAttribute("class", "collapse");
-    botMin = -500;
+    botMin = -300;
     botMax = -200;
     mult = false;
     p2 = "Computer";
@@ -168,7 +181,7 @@ babybutton.addEventListener('click', () => {
 avebutton.addEventListener('click', () => {
     document.getElementById('game').removeAttribute("class", "collapse");
     document.getElementById('page').setAttribute("class", "collapse");
-    botMin = -250;
+    botMin = -200;
     botMax = -100;
     mult = false;
     p2 = "Computer";
@@ -177,7 +190,7 @@ avebutton.addEventListener('click', () => {
 probutton.addEventListener('click', () => {
     document.getElementById('game').removeAttribute("class", "collapse");
     document.getElementById('page').setAttribute("class", "collapse");
-    botMin = -200;
+    botMin = -150;
     botMax = -50;
     mult = false;
     p2 = "Computer";
@@ -186,7 +199,7 @@ probutton.addEventListener('click', () => {
 flashbutton.addEventListener('click', () => {
     document.getElementById('game').removeAttribute("class", "collapse");
     document.getElementById('page').setAttribute("class", "collapse");
-    botMin = -100;
+    botMin = -80;
     botMax = 0;
     mult = false;
     p2 = "Computer";
@@ -225,12 +238,16 @@ function p1duel () {
         document.getElementById('p1-duel-btn').removeAttribute("class", "btn-primary");
         document.getElementById('p1-duel-btn').setAttribute("class", "btn-secondary");
         p1duelbutton.textContent = "Ready";
+        ready.currentTime = 0;
+        ready.play();
         duelStart();
     } else if (p1ready == true) {
         p1ready = false;
         document.getElementById('p1-duel-btn').setAttribute("class", "btn-primary");
         document.getElementById('p1-duel-btn').removeAttribute("class", "btn-secondary");
         p1duelbutton.textContent = "DUEL";
+        notready.currentTime = 0;
+        notready.play();
     }
 }
 
@@ -240,12 +257,16 @@ function p2duel () {
         document.getElementById('p2-duel-btn').removeAttribute("class", "btn-primary");
         document.getElementById('p2-duel-btn').setAttribute("class", "btn-secondary");
         p2duelbutton.textContent = "Ready";
+        ready.currentTime = 0;
+        ready.play();
         duelStart();
     } else if (p2ready == true) {
         p2ready = false;
         document.getElementById('p2-duel-btn').setAttribute("class", "btn-primary");
         document.getElementById('p2-duel-btn').removeAttribute("class", "btn-secondary");
         p2duelbutton.textContent = "DUEL";
+        notready.currentTime = 0;
+        notready.play();
     }
 }
 
@@ -257,6 +278,8 @@ duelStart = () => {
         textDisplay.textContent = "";
         drawDisplay.style.color = "black";
         drawDisplay.textContent = "Ready...";
+        gamestartSFX.currentTime = 0;
+        gamestartSFX.play();
         time = getRandomInt(1000, 2000);
         if (mult == false) {
             botTime = getRandomInt(botMin, botMax);
