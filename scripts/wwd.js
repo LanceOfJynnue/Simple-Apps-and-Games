@@ -49,12 +49,8 @@ document.addEventListener("keydown", function(event) {
         if (p1ready && p2ready) {
             if (event.key === " ") {
                 p1Shoot();
-                gunShot.currentTime = 0;
-                gunShot.play();
             } else if (event.key === "Enter") {
                 p2Shoot();
-                gunShot.currentTime = 0;
-                gunShot.play();
             }
         } else {
             if (event.key === " ") {
@@ -69,6 +65,7 @@ document.addEventListener("keydown", function(event) {
 
 startGame = () => {
     document.getElementById('game-over').setAttribute("class", "collapse");
+    textDisplay.style.color = "black";
     gameStart = true;
     p1_hearts = 3;
     p2_hearts = 3;
@@ -307,8 +304,11 @@ function p1Shoot () {
     p2ready = false;
     if (time <= 0) {
         p2_hearts -= 1;
+        gunShot.currentTime = 0;
+        gunShot.play();
         textDisplay.textContent = p2+" got hit!";
     } else {
+        textDisplay.style.color = "red";
         textDisplay.textContent = "Player 1 pulled the trigger too early.";
     }
     checkWin();
@@ -323,8 +323,11 @@ function p2Shoot () {
     p2ready = false;
     if (time <= 0) {
         p1_hearts -= 1;
+        gunShot.currentTime = 0;
+        gunShot.play();
         textDisplay.textContent = "Player 1 got hit!";
     } else {
+        textDisplay.style.color = "red";
         textDisplay.textContent = p2+" pulled the trigger too early.";
     }
     checkWin();
